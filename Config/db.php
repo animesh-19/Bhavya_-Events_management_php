@@ -12,7 +12,9 @@ ini_set('display_errors', 1);
 // ✅ Session configuration — set BEFORE session_start()
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.cookie_httponly', 1);
-    ini_set('session.cookie_secure', 1);
+    // Enable secure cookies only when the request is actually HTTPS.
+    $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    ini_set('session.cookie_secure', $isHttps ? 1 : 0);
     ini_set('session.use_strict_mode', 1);
 
     session_start();
